@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ibrahim Fayez — Automation & Control Engineer</title>
+<meta name="description" content="Portfolio of Ibrahim Fayez Mohamed — Mechatronics & Robotics Engineering student, Control Engineer at ASU Racing Team, R&D Lead, UAV Designer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:         #0B0B0B;
+  --bg2:        #161616;
+  --bg3:        #1E1E1E;
+  --red:        #D6001C;
+  --red2:       #FF1E3C;
+  --red-glow:   rgba(214,0,28,0.18);
+  --red-dim:    rgba(214,0,28,0.08);
+  --text:       #F5F5F5;
+  --text2:      #A0A0A0;
+  --text3:      #5A5A5A;
+  --border:     rgba(255,255,255,0.07);
+  --border-red: rgba(214,0,28,0.3);
+  --fn-display: 'Bebas Neue', sans-serif;
+  --fn-body:    'Syne', sans-serif;
+  --fn-mono:    'JetBrains Mono', monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--text);font-family:var(--fn-body);overflow-x:hidden;cursor:none}
+
+/* ── CURSOR ── */
+#cur{position:fixed;pointer-events:none;z-index:9999;mix-blend-mode:difference}
+#cur-dot{width:8px;height:8px;background:#fff;border-radius:50%;position:fixed;transform:translate(-50%,-50%);pointer-events:none;z-index:9999;transition:transform .12s}
+#cur-ring{width:40px;height:40px;border:1px solid rgba(214,0,28,0.6);border-radius:50%;position:fixed;transform:translate(-50%,-50%);pointer-events:none;z-index:9998;transition:width .25s,height .25s,border-color .2s}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:2px}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:.025;pointer-events:none;z-index:0}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:1.2rem 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:rgba(11,11,11,0.7);backdrop-filter:blur(20px);transition:background .4s}
+.nav-logo{font-family:var(--fn-display);font-size:1.5rem;letter-spacing:.12em;color:var(--text);text-decoration:none}
+.nav-logo em{color:var(--red);font-style:normal}
+.nav-links{display:flex;gap:2.5rem;list-style:none;align-items:center}
+.nav-links a{font-family:var(--fn-mono);font-size:.68rem;color:var(--text2);text-decoration:none;letter-spacing:.15em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--red2)}
+.nav-hire{font-family:var(--fn-mono);font-size:.68rem;color:var(--red);border:1px solid var(--border-red);padding:.45rem 1.2rem;text-decoration:none;letter-spacing:.12em;text-transform:uppercase;transition:background .2s,box-shadow .2s}
+.nav-hire:hover{background:var(--red-dim);box-shadow:0 0 20px var(--red-glow)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:.3rem}
+.hamburger span{width:22px;height:1.5px;background:var(--text2);display:block;transition:.3s}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(11,11,11,.97);z-index:400;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-family:var(--fn-display);font-size:3rem;letter-spacing:.1em;color:var(--text);text-decoration:none}
+.mobile-menu a:hover{color:var(--red)}
+.close-btn{position:absolute;top:1.5rem;right:6%;font-family:var(--fn-mono);font-size:.8rem;color:var(--text2);background:none;border:none;cursor:pointer;letter-spacing:.1em;text-transform:uppercase}
+
+/* ── SECTIONS BASE ── */
+section{position:relative;z-index:1}
+.wrap{max-width:1280px;margin:0 auto;padding:0 6%}
+.sec-pad{padding:8rem 0}
+.tag{font-family:var(--fn-mono);font-size:.62rem;color:var(--red);letter-spacing:.28em;text-transform:uppercase;display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
+.tag::before{content:'';width:28px;height:1px;background:var(--red)}
+h2.heading{font-family:var(--fn-display);font-size:clamp(3rem,6vw,6rem);letter-spacing:.04em;line-height:.9;color:var(--text);margin-bottom:2rem}
+h2.heading .dim{color:var(--text3)}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 6% 7rem;overflow:hidden}
+.hero-bg-line{position:absolute;top:0;right:22%;width:1px;height:100%;background:linear-gradient(to bottom,transparent,var(--border-red),transparent);pointer-events:none}
+.hero-bg-line2{position:absolute;top:0;right:22%;width:480px;height:100%;background:radial-gradient(ellipse 400px 60% at 50% 40%, rgba(214,0,28,0.06), transparent);pointer-events:none}
+.hero-num{position:absolute;top:50%;right:6%;transform:translateY(-50%);font-family:var(--fn-display);font-size:clamp(12rem,22vw,22rem);color:rgba(255,255,255,0.018);line-height:1;letter-spacing:-.02em;pointer-events:none;user-select:none}
+.hero-eyebrow{font-family:var(--fn-mono);font-size:.7rem;color:var(--text2);letter-spacing:.22em;text-transform:uppercase;display:flex;align-items:center;gap:.8rem;margin-bottom:2rem;opacity:0;animation:fadeUp .6s .2s forwards}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--red)}
+.hero-name{font-family:var(--fn-display);font-size:clamp(4.5rem,11vw,11rem);letter-spacing:.04em;line-height:.88;color:var(--text);opacity:0;animation:fadeUp .7s .4s forwards}
+.hero-name .red{color:var(--red)}
+.hero-sub{font-family:var(--fn-body);font-size:clamp(.9rem,2vw,1.2rem);font-weight:500;color:var(--text2);letter-spacing:.2em;text-transform:uppercase;margin-top:1.4rem;opacity:0;animation:fadeUp .7s .6s forwards}
+.hero-desc{max-width:520px;margin-top:1.6rem;font-size:1rem;line-height:1.75;color:var(--text2);opacity:0;animation:fadeUp .7s .8s forwards}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.4rem;opacity:0;animation:fadeUp .7s 1s forwards}
+.btn-red{font-family:var(--fn-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#fff;background:var(--red);padding:.85rem 2.4rem;border:1px solid var(--red);transition:background .2s,box-shadow .2s,transform .2s;cursor:pointer}
+.btn-red:hover{background:var(--red2);box-shadow:0 0 40px var(--red-glow);transform:translateY(-2px)}
+.btn-ghost{font-family:var(--fn-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--text);background:transparent;padding:.85rem 2.4rem;border:1px solid var(--border);transition:border-color .2s,color .2s,transform .2s;cursor:pointer}
+.btn-ghost:hover{border-color:var(--border-red);color:var(--red2);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:3.5rem;flex-wrap:wrap;margin-top:4rem;padding-top:3rem;border-top:1px solid var(--border);opacity:0;animation:fadeUp .7s 1.2s forwards}
+.stat-num{font-family:var(--fn-display);font-size:2.6rem;letter-spacing:.04em;color:var(--red);line-height:1}
+.stat-label{font-family:var(--fn-mono);font-size:.6rem;color:var(--text3);letter-spacing:.18em;text-transform:uppercase;margin-top:.3rem}
+.hero-badges{position:absolute;right:6%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.8rem;opacity:0;animation:fadeLeft .8s 1.4s forwards}
+.badge{font-family:var(--fn-mono);font-size:.62rem;color:var(--text3);border:1px solid var(--border);background:rgba(22,22,22,.7);padding:.5rem 1rem;backdrop-filter:blur(10px);white-space:nowrap;letter-spacing:.1em;transition:border-color .3s,color .3s,transform .3s}
+.badge:hover{border-color:var(--border-red);color:var(--red2);transform:translateX(-4px)}
+.scroll-indicator{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.6rem;animation:bounce2 2.5s ease-in-out infinite}
+.scroll-line{width:1px;height:36px;background:linear-gradient(to bottom,var(--red),transparent)}
+.scroll-txt{font-family:var(--fn-mono);font-size:.55rem;color:var(--text3);letter-spacing:.2em;text-transform:uppercase}
+
+/* ── ABOUT ── */
+#about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:6rem;align-items:start;margin-top:4rem}
+.about-card{background:var(--bg3);border:1px solid var(--border);padding:2.5rem;position:relative}
+.about-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--red),transparent)}
+.about-avatar{width:80px;height:80px;border-radius:50%;background:var(--red-dim);border:2px solid var(--border-red);display:flex;align-items:center;justify-content:center;font-family:var(--fn-display);font-size:2rem;color:var(--red);margin-bottom:1.5rem}
+.about-name-card{font-family:var(--fn-display);font-size:1.6rem;letter-spacing:.06em;color:var(--text);margin-bottom:.4rem}
+.about-role-card{font-family:var(--fn-mono);font-size:.65rem;color:var(--red);letter-spacing:.18em;text-transform:uppercase;margin-bottom:1.5rem}
+.about-info{display:flex;flex-direction:column;gap:.7rem}
+.info-row{display:flex;gap:1rem;align-items:flex-start}
+.info-key{font-family:var(--fn-mono);font-size:.6rem;color:var(--text3);letter-spacing:.15em;text-transform:uppercase;min-width:70px;padding-top:.1rem}
+.info-val{font-family:var(--fn-body);font-size:.85rem;color:var(--text2)}
+.available-badge{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--fn-mono);font-size:.62rem;color:#22c55e;letter-spacing:.12em;text-transform:uppercase;margin-top:1.5rem;border:1px solid rgba(34,197,94,.25);padding:.35rem .8rem}
+.available-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:blink 1.4s ease-in-out infinite}
+.about-text p{font-size:1rem;line-height:1.8;color:var(--text2);margin-bottom:1.2rem}
+.about-text p strong{color:var(--text)}
+.about-text p:last-child{margin-bottom:0}
+.about-highlights{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+.highlight{background:var(--bg3);border:1px solid var(--border);padding:1.2rem 1.4rem}
+.highlight-val{font-family:var(--fn-display);font-size:2rem;letter-spacing:.04em;color:var(--red)}
+.highlight-label{font-family:var(--fn-mono);font-size:.6rem;color:var(--text3);letter-spacing:.15em;text-transform:uppercase;margin-top:.2rem}
+
+/* ── SKILLS ── */
+#skills{background:var(--bg)}
+.skills-layout{margin-top:4rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;border:1px solid var(--border)}
+.skill-group{background:var(--bg2);padding:2.5rem;border:1px solid transparent;transition:border-color .3s}
+.skill-group:hover{border-color:var(--border-red)}
+.skill-group-icon{font-size:1.6rem;margin-bottom:1.2rem}
+.skill-group-name{font-family:var(--fn-display);font-size:1.3rem;letter-spacing:.06em;color:var(--text);margin-bottom:.4rem}
+.skill-group-subtitle{font-family:var(--fn-mono);font-size:.6rem;color:var(--red);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.6rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.stag{font-family:var(--fn-mono);font-size:.62rem;color:var(--text2);border:1px solid var(--border);padding:.3rem .75rem;letter-spacing:.08em;transition:border-color .2s,color .2s}
+.stag:hover{border-color:var(--border-red);color:var(--red2)}
+
+/* ── EXPERIENCE ── */
+#experience{background:var(--bg2)}
+.exp-timeline{margin-top:4rem;position:relative}
+.exp-timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--red),transparent)}
+.exp-item{padding:0 0 3.5rem 2.8rem;position:relative}
+.exp-item:last-child{padding-bottom:0}
+.exp-dot{position:absolute;left:-5px;top:4px;width:10px;height:10px;background:var(--red);clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%)}
+.exp-meta{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-bottom:.5rem}
+.exp-period{font-family:var(--fn-mono);font-size:.62rem;color:var(--red);letter-spacing:.12em;text-transform:uppercase}
+.exp-type{font-family:var(--fn-mono);font-size:.6rem;color:var(--text3);border:1px solid var(--border);padding:.2rem .6rem;letter-spacing:.1em;text-transform:uppercase}
+.exp-role{font-family:var(--fn-display);font-size:1.5rem;letter-spacing:.04em;color:var(--text);margin-bottom:.3rem}
+.exp-org{font-family:var(--fn-body);font-size:.9rem;font-weight:600;color:var(--text2);margin-bottom:.9rem}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.exp-bullets li{font-family:var(--fn-body);font-size:.9rem;color:var(--text2);line-height:1.6;padding-left:1.2rem;position:relative}
+.exp-bullets li::before{content:'—';position:absolute;left:0;color:var(--red);font-size:.75rem}
+
+/* ── PROJECTS ── */
+#projects{background:var(--bg)}
+.proj-categories{margin-top:4rem;display:flex;flex-direction:column;gap:5rem}
+.proj-cat-title{font-family:var(--fn-display);font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:.06em;color:var(--text2);margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem}
+.proj-cat-title::after{content:'';flex:1;height:1px;background:var(--border)}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
+.proj-card{background:var(--bg2);border:1px solid var(--border);padding:2rem;position:relative;overflow:hidden;transition:border-color .3s,transform .3s;cursor:default}
+.proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.proj-card:hover{border-color:var(--border-red);transform:translateY(-4px)}
+.proj-card:hover::before{transform:scaleX(1)}
+.proj-card.featured{border-color:var(--border-red);grid-column:span 2}
+.proj-card.featured::before{transform:scaleX(1)}
+.proj-cat-tag{font-family:var(--fn-mono);font-size:.58rem;color:var(--red);letter-spacing:.18em;text-transform:uppercase;margin-bottom:.8rem}
+.proj-title{font-family:var(--fn-display);font-size:1.4rem;letter-spacing:.04em;color:var(--text);margin-bottom:.8rem}
+.proj-desc{font-size:.88rem;line-height:1.7;color:var(--text2);margin-bottom:1.2rem}
+.proj-tech{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.4rem}
+.ptag{font-family:var(--fn-mono);font-size:.58rem;color:var(--text3);border:1px solid var(--border);padding:.22rem .6rem;letter-spacing:.08em}
+.proj-achievements{margin-bottom:1.4rem}
+.proj-achievements li{font-family:var(--fn-mono);font-size:.65rem;color:var(--text2);letter-spacing:.06em;padding:.3rem 0;border-bottom:1px solid var(--border);list-style:none;display:flex;align-items:center;gap:.5rem}
+.proj-achievements li::before{content:'✓';color:var(--red);font-size:.65rem}
+.proj-links{display:flex;gap:.8rem}
+.proj-link{font-family:var(--fn-mono);font-size:.62rem;color:var(--text2);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid var(--border);padding:.3rem .8rem;transition:border-color .2s,color .2s}
+.proj-link:hover{border-color:var(--border-red);color:var(--red2)}
+.proj-link.primary{background:var(--red-dim);border-color:var(--border-red);color:var(--red2)}
+
+/* ── EDUCATION ── */
+#education{background:var(--bg2)}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:4rem}
+.edu-card{background:var(--bg3);border:1px solid var(--border);padding:2.5rem;position:relative;overflow:hidden;transition:border-color .3s}
+.edu-card:hover{border-color:var(--border-red)}
+.edu-card::after{content:'';position:absolute;bottom:0;right:0;width:80px;height:80px;background:radial-gradient(circle,var(--red-glow),transparent);pointer-events:none}
+.edu-degree{font-family:var(--fn-display);font-size:1.4rem;letter-spacing:.04em;color:var(--text);margin-bottom:.5rem}
+.edu-school{font-family:var(--fn-body);font-weight:700;font-size:.95rem;color:var(--red);margin-bottom:.4rem}
+.edu-period{font-family:var(--fn-mono);font-size:.62rem;color:var(--text3);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1rem}
+.edu-detail{font-family:var(--fn-body);font-size:.85rem;color:var(--text2);line-height:1.6}
+.edu-badge{display:inline-block;font-family:var(--fn-mono);font-size:.6rem;color:var(--text2);border:1px solid var(--border);padding:.25rem .7rem;margin-top:.8rem;letter-spacing:.1em;text-transform:uppercase}
+
+/* ── AWARDS ── */
+#awards{background:var(--bg)}
+.awards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;margin-top:4rem}
+.award-card{background:var(--bg2);border:1px solid var(--border);padding:2rem;display:flex;gap:1.5rem;align-items:flex-start;transition:border-color .3s,transform .3s}
+.award-card:hover{border-color:var(--border-red);transform:translateY(-3px)}
+.award-icon{font-family:var(--fn-display);font-size:2.5rem;color:var(--red);line-height:1;flex-shrink:0}
+.award-title{font-family:var(--fn-display);font-size:1.2rem;letter-spacing:.04em;color:var(--text);margin-bottom:.4rem}
+.award-org{font-family:var(--fn-mono);font-size:.62rem;color:var(--text2);letter-spacing:.1em;margin-bottom:.5rem}
+.award-desc{font-size:.84rem;color:var(--text3);line-height:1.6}
+
+/* ── CONTACT ── */
+#contact{background:var(--bg2)}
+.contact-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:6rem;margin-top:4rem;align-items:start}
+.contact-links{display:flex;flex-direction:column;gap:1rem}
+.contact-link{display:flex;align-items:center;gap:1.2rem;padding:1.2rem 1.5rem;background:var(--bg3);border:1px solid var(--border);text-decoration:none;transition:border-color .3s,transform .2s}
+.contact-link:hover{border-color:var(--border-red);transform:translateX(4px)}
+.contact-link-ico{font-size:1.2rem;flex-shrink:0;width:24px;text-align:center}
+.contact-link-label{font-family:var(--fn-mono);font-size:.6rem;color:var(--text3);letter-spacing:.15em;text-transform:uppercase}
+.contact-link-val{font-family:var(--fn-body);font-size:.88rem;color:var(--text)}
+.form-group{margin-bottom:1.4rem}
+.form-label{font-family:var(--fn-mono);font-size:.62rem;color:var(--text3);letter-spacing:.15em;text-transform:uppercase;display:block;margin-bottom:.6rem}
+.form-input, .form-textarea{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:var(--fn-body);font-size:.9rem;padding:.85rem 1rem;outline:none;transition:border-color .2s}
+.form-input:focus,.form-textarea:focus{border-color:var(--border-red)}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--text3)}
+.form-textarea{resize:vertical;min-height:130px}
+
+/* ── FOOTER ── */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;position:relative;z-index:1}
+.footer-logo{font-family:var(--fn-display);font-size:1.4rem;letter-spacing:.1em;color:var(--text)}
+.footer-logo em{color:var(--red);font-style:normal}
+.footer-copy{font-family:var(--fn-mono);font-size:.6rem;color:var(--text3);letter-spacing:.1em}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{font-family:var(--fn-mono);font-size:.6rem;color:var(--text3);letter-spacing:.1em;text-decoration:none;text-transform:uppercase;transition:color .2s}
+.footer-links a:hover{color:var(--red)}
+
+/* ── DIVIDER ── */
+.div-line{width:100%;height:1px;background:linear-gradient(to right,transparent,var(--border-red),transparent)}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s, transform .7s}
+.reveal.visible{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-24px);transition:opacity .7s,transform .7s}
+.reveal-left.visible{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(24px);transition:opacity .7s,transform .7s}
+.reveal-right.visible{opacity:1;transform:none}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes fadeLeft{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+@keyframes bounce2{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .proj-card.featured{grid-column:span 1}
+  .about-grid{grid-template-columns:1fr}
+  .about-highlights{grid-template-columns:1fr 1fr}
+  .hero-badges{display:none}
+}
+@media(max-width:768px){
+  .nav-links,.nav-hire{display:none}
+  .hamburger{display:flex}
+  .edu-grid{grid-template-columns:1fr}
+  .contact-layout{grid-template-columns:1fr}
+  .hero-num{display:none}
+  .hero-stats{gap:2rem}
+}
+@media(max-width:480px){
+  .about-highlights{grid-template-columns:1fr}
+  .hero-btns{flex-direction:column}
+  .btn-red,.btn-ghost{text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cur-dot"></div>
+<div id="cur-ring"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-btn" id="closeMenu">[ Close ]</button>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="#education">Education</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">IFM<em>.</em>ENG</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="IBRAHIM_FAYEZ_CV.pdf" download class="nav-hire">Download CV</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section id="hero">
+  <div class="hero-bg-line"></div>
+  <div class="hero-bg-line2"></div>
+  <div class="hero-num">01</div>
+
+  <div class="hero-badges">
+    <div class="badge">PID · Path Tracking</div>
+    <div class="badge">UAV · ANSYS CFD</div>
+    <div class="badge">SolidWorks · CATIA V5</div>
+    <div class="badge">Embedded C · Arduino</div>
+    <div class="badge">Python · MATLAB</div>
+  </div>
+
+  <div class="hero-eyebrow">Mechatronics &amp; Robotics · Ain Shams University</div>
+  <h1 class="hero-name">IBRAHIM<br><span class="red">FAYEZ</span></h1>
+  <div class="hero-sub">Automation &amp; Control Engineer</div>
+  <p class="hero-desc">
+    Building intelligent control systems, autonomous vehicles, and robotic platforms.
+    Control Engineer at ASU Racing Team — designing the algorithms that make machines think.
+  </p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-red">Get In Touch</a>
+    <a href="IBRAHIM_FAYEZ_CV.pdf" download class="btn-ghost">Download CV</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">3+</div>
+      <div class="stat-label">Years Active</div>
+    </div>
+    <div>
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Projects Built</div>
+    </div>
+    <div>
+      <div class="stat-num">4</div>
+      <div class="stat-label">Engineering Roles</div>
+    </div>
+    <div>
+      <div class="stat-num">2nd</div>
+      <div class="stat-label">National Business Case</div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <div class="scroll-txt">Scroll</div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- ═══════ ABOUT ═══════ -->
+<section id="about">
+  <div class="wrap sec-pad">
+    <div class="tag reveal">Profile</div>
+    <h2 class="heading reveal">ABOUT<br><span class="dim">ME</span></h2>
+    <div class="about-grid">
+      <div class="reveal-left">
+        <div class="about-card">
+          <div class="about-avatar">IF</div>
+          <div class="about-name-card">Ibrahim Fayez Mohamed</div>
+          <div class="about-role-card">Control &amp; Automation Engineer</div>
+          <div class="about-info">
+            <div class="info-row">
+              <div class="info-key">Location</div>
+              <div class="info-val">Cairo, Egypt</div>
+            </div>
+            <div class="info-row">
+              <div class="info-key">University</div>
+              <div class="info-val">Ain Shams University</div>
+            </div>
+            <div class="info-row">
+              <div class="info-key">Major</div>
+              <div class="info-val">Mechatronics &amp; Robotics Engineering</div>
+            </div>
+            <div class="info-row">
+              <div class="info-key">CGPA</div>
+              <div class="info-val">Very Good</div>
+            </div>
+            <div class="info-row">
+              <div class="info-key">Email</div>
+              <div class="info-val">ifhendam@gmail.com</div>
+            </div>
+            <div class="info-row">
+              <div class="info-key">Phone</div>
+              <div class="info-val">+20-100-908-6823</div>
+            </div>
+          </div>
+          <div class="available-badge">
+            <div class="available-dot"></div>
+            Open to Opportunities
+          </div>
+        </div>
+        <div class="about-highlights" style="margin-top:1rem">
+          <div class="highlight reveal">
+            <div class="highlight-val">ASU</div>
+            <div class="highlight-label">Racing Control Engineer</div>
+          </div>
+          <div class="highlight reveal">
+            <div class="highlight-val">R&D</div>
+            <div class="highlight-label">Head at EDU-X</div>
+          </div>
+          <div class="highlight reveal">
+            <div class="highlight-val">UAV</div>
+            <div class="highlight-label">Fixed-Wing Designer</div>
+          </div>
+          <div class="highlight reveal">
+            <div class="highlight-val">5+</div>
+            <div class="highlight-label">Years hands-on</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text reveal-right">
+        <p>
+          I am a <strong>Mechatronics and Robotics Engineering student</strong> at Ain Shams University, specialising in control systems, autonomous vehicles, and embedded engineering. My technical foundation spans from PID-based vehicle control and UAV design to biomedical device prototyping and mechanical systems engineering.
+        </p>
+        <p>
+          As a <strong>Control Engineer at the ASU Racing Team</strong>, I develop real-time control algorithms — including PID loops and path-tracking systems — for formula-style vehicles, directly applying academic theory to high-performance hardware in a competitive engineering environment.
+        </p>
+        <p>
+          Leading R&amp;D at <strong>EDU-X</strong>, I drive curriculum development and project prototyping across mechanical and embedded tracks, bridging the gap between education and industry. I am simultaneously designing a <strong>10 kg fixed-wing UAV</strong> from aerodynamic analysis through flight controller development, integrating CFD simulation, stability modelling, and custom firmware.
+        </p>
+        <p>
+          My goal is to contribute to teams building intelligent autonomous systems — where precision control, embedded software, and mechanical design intersect.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- ═══════ SKILLS ═══════ -->
+<section id="skills">
+  <div class="wrap sec-pad">
+    <div class="tag reveal">Technical Expertise</div>
+    <h2 class="heading reveal">SKILL<br><span class="dim">SET</span></h2>
+    <div class="skills-layout reveal">
+      <div class="skill-group">
+        <div class="skill-group-icon">⚙️</div>
+        <div class="skill-group-name">Control Systems</div>
+        <div class="skill-group-subtitle">Automation · Algorithms</div>
+        <div class="skill-tags">
+          <span class="stag">PID Control</span>
+          <span class="stag">Path Tracking</span>
+          <span class="stag">Closed-Loop Control</span>
+          <span class="stag">State Estimation</span>
+          <span class="stag">MATLAB</span>
+          <span class="stag">Real-Time Systems</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-icon">🤖</div>
+        <div class="skill-group-name">Robotics &amp; Embedded</div>
+        <div class="skill-group-subtitle">Hardware · Firmware</div>
+        <div class="skill-tags">
+          <span class="stag">Arduino C</span>
+          <span class="stag">Sensor Integration</span>
+          <span class="stag">IMU / GPS / Barometer</span>
+          <span class="stag">Actuator Control</span>
+          <span class="stag">HIL Testing</span>
+          <span class="stag">Bluetooth Systems</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-icon">✈️</div>
+        <div class="skill-group-name">Aerospace &amp; CFD</div>
+        <div class="skill-group-subtitle">Simulation · Analysis</div>
+        <div class="skill-tags">
+          <span class="stag">ANSYS Fluent</span>
+          <span class="stag">OpenFOAM</span>
+          <span class="stag">XFLR5</span>
+          <span class="stag">Aerodynamic Analysis</span>
+          <span class="stag">Weight Estimation</span>
+          <span class="stag">Airfoil Selection</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-icon">📐</div>
+        <div class="skill-group-name">Mechanical Design</div>
+        <div class="skill-group-subtitle">CAD · Manufacturing</div>
+        <div class="skill-tags">
+          <span class="stag">SolidWorks</span>
+          <span class="stag">CATIA V5</span>
+          <span class="stag">Autodesk Inventor</span>
+          <span class="stag">Fusion 360</span>
+          <span class="stag">Sheet Metal</span>
+          <span class="stag">Reverse Engineering</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-icon">💻</div>
+        <div class="skill-group-name">Programming</div>
+        <div class="skill-group-subtitle">Software · Tools</div>
+        <div class="skill-tags">
+          <span class="stag">C / C++</span>
+          <span class="stag">Python</span>
+          <span class="stag">Java</span>
+          <span class="stag">MATLAB</span>
+          <span class="stag">Visual Studio</span>
+          <span class="stag">Notion</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-icon">🔬</div>
+        <div class="skill-group-name">Hands-On Engineering</div>
+        <div class="skill-group-subtitle">Lab · Workshop</div>
+        <div class="skill-tags">
+          <span class="stag">Circuit Analysis</span>
+          <span class="stag">Soldering</span>
+          <span class="stag">Motherboard Troubleshooting</span>
+          <span class="stag">OBD Diagnostics</span>
+          <span class="stag">ECU Systems</span>
+          <span class="stag">Gasoline Engine Repair</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- ═══════ EXPERIENCE ═══════ -->
+<section id="experience">
+  <div class="wrap sec-pad">
+    <div class="tag reveal">Professional History</div>
+    <h2 class="heading reveal">EXPERI<br><span class="dim">ENCE</span></h2>
+    <div class="exp-timeline">
+
+      <div class="exp-item reveal">
+        <div class="exp-dot"></div>
+        <div class="exp-meta">
+          <span class="exp-period">Dec 2025 – Present</span>
+          <span class="exp-type">On-site</span>
+        </div>
+        <div class="exp-role">Control Engineer</div>
+        <div class="exp-org">ASU Racing Team · Cairo, Egypt</div>
+        <ul class="exp-bullets">
+          <li>Develop vehicle control algorithms including PID loops and path-tracking systems within a real-time embedded workflow.</li>
+          <li>Leverage onboard sensor telemetry to support accurate vehicle state estimation and stable closed-loop operation.</li>
+          <li>Analyse motion data from test runs to evaluate system response and iteratively improve tracking accuracy.</li>
+          <li>Optimise algorithm execution to meet strict timing and resource constraints in embedded deployment.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-dot"></div>
+        <div class="exp-meta">
+          <span class="exp-period">Jul 2025 – Present</span>
+          <span class="exp-type">On-site · Hospital</span>
+        </div>
+        <div class="exp-role">Biomedical Engineer</div>
+        <div class="exp-org">Human Centered Mechatronics · El-Demerdash Hospital</div>
+        <ul class="exp-bullets">
+          <li>Designed and prototyped a clinical ear-cleaning device prioritising patient safety and ergonomic usability.</li>
+          <li>Integrated micro-scale suction mechanisms with ergonomic casing to maximise precision and minimise patient discomfort.</li>
+          <li>Applied reliability engineering principles throughout the system design and physical implementation phases.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-dot"></div>
+        <div class="exp-meta">
+          <span class="exp-period">Feb 2025 – Present</span>
+          <span class="exp-type">On-site</span>
+        </div>
+        <div class="exp-role">Research &amp; Development Head</div>
+        <div class="exp-org">EDU-X · Cairo, Egypt</div>
+        <ul class="exp-bullets">
+          <li>Lead R&D projects end-to-end — from initial concept through prototyping, documentation, and delivery.</li>
+          <li>Developed comprehensive technical tracks (3D Printing, Mechanical Systems) covering design principles, component selection, and software integration.</li>
+          <li>Collaborated with instructors to refine educational materials, ensuring alignment with current industry standards.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-dot"></div>
+        <div class="exp-meta">
+          <span class="exp-period">Jul 2025 – Aug 2025</span>
+          <span class="exp-type">Internship</span>
+        </div>
+        <div class="exp-role">R&amp;D Mechanical Engineer Intern</div>
+        <div class="exp-org">Powerline · Cairo, Egypt</div>
+        <ul class="exp-bullets">
+          <li>Modelled panel parts and assemblies in SolidWorks Sheet Metal for industrial enclosure applications.</li>
+          <li>Designed copper busbar connections for ABB ACBs (E6.2–E1.2) and MCCBs (XT1–XT7) per electrical standards.</li>
+          <li>Conducted reverse engineering analyses to identify optimisation opportunities in existing product designs.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-dot"></div>
+        <div class="exp-meta">
+          <span class="exp-period">Jan 2025 – Feb 2025</span>
+          <span class="exp-type">On-site</span>
+        </div>
+        <div class="exp-role">Robotics &amp; Mechanical Instructor</div>
+        <div class="exp-org">EDU-X · Cairo, Egypt</div>
+        <ul class="exp-bullets">
+          <li>Delivered hands-on training in Autodesk Inventor and Fusion 360 covering 2D/3D design, assembly, and part modelling.</li>
+          <li>Taught microcontroller-based systems using Arduino, encompassing sensor integration and actuator control.</li>
+          <li>Mentored student teams through successful delivery of a Line Follower, Obstacle-Avoidance Robot, Bluetooth Car, and a 5-DOF Robotic Arm.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-dot"></div>
+        <div class="exp-meta">
+          <span class="exp-period">Nov 2024 – May 2025</span>
+          <span class="exp-type">Leadership</span>
+        </div>
+        <div class="exp-role">Team Leader — Structure &amp; Manufacturing</div>
+        <div class="exp-org">AERO ASU · Ain Shams University</div>
+        <ul class="exp-bullets">
+          <li>Led a cross-functional team of 15 engineers through conceptual to detailed aircraft structural design.</li>
+          <li>Guided members through the full aircraft design process, coordinating across design and manufacturing phases.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-dot"></div>
+        <div class="exp-meta">
+          <span class="exp-period">Feb 2024 – Aug 2024</span>
+          <span class="exp-type">Competition</span>
+        </div>
+        <div class="exp-role">Business Case Engineer</div>
+        <div class="exp-org">ASU Racing Team · EVER 2024 Competition</div>
+        <ul class="exp-bullets">
+          <li>Developed and presented two business cases — AI-powered OBD diagnostics and an AI Dashcam system — for the EVER 2024 national competition.</li>
+          <li>Secured 2nd place in the Business Case category out of all competing national teams.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- ═══════ PROJECTS ═══════ -->
+<section id="projects">
+  <div class="wrap sec-pad">
+    <div class="tag reveal">Engineering Work</div>
+    <h2 class="heading reveal">PROJ<br><span class="dim">ECTS</span></h2>
+
+    <div class="proj-categories">
+
+      <!-- ── Aerospace & UAV ── -->
+      <div class="reveal">
+        <div class="proj-cat-title">Aerospace &amp; UAV Systems</div>
+        <div class="proj-grid">
+          <div class="proj-card featured">
+            <div class="proj-cat-tag">Ongoing · Flagship Project</div>
+            <div class="proj-title">Fixed-Wing UAV — 10 kg Autonomous Platform</div>
+            <p class="proj-desc">End-to-end design of a 10 kg fixed-wing unmanned aerial vehicle encompassing aerodynamic sizing, structural modelling, and propulsion selection. The project integrates high-fidelity CFD simulation, multi-body 3D modelling, and flight stability analysis to produce a flight-ready autonomous platform.</p>
+            <div class="proj-tech">
+              <span class="ptag">ANSYS Fluent</span><span class="ptag">XFLR5</span><span class="ptag">CATIA V5</span><span class="ptag">CFD</span><span class="ptag">Aerodynamics</span>
+            </div>
+            <ul class="proj-achievements">
+              <li>Completed aerodynamic analysis, wing sizing, and airfoil selection via CFD</li>
+              <li>3D wing model finalised; fuselage and tail design in progress in CATIA V5</li>
+              <li>Stability analysis performed using XFLR5 across the flight envelope</li>
+            </ul>
+            <div class="proj-links">
+              <span class="proj-link primary">Ongoing</span>
+            </div>
+          </div>
+          <div class="proj-card">
+            <div class="proj-cat-tag">Ongoing · Embedded Systems</div>
+            <div class="proj-title">Custom UAV Flight Controller</div>
+            <p class="proj-desc">Developing a fully custom flight controller for the fixed-wing UAV, integrating hardware selection with embedded firmware to deliver stable, autonomous flight. Control algorithms span PID stabilisation through advanced navigation techniques.</p>
+            <div class="proj-tech">
+              <span class="ptag">Embedded C</span><span class="ptag">PID</span><span class="ptag">IMU</span><span class="ptag">GPS</span><span class="ptag">Barometer</span><span class="ptag">HIL</span>
+            </div>
+            <ul class="proj-achievements">
+              <li>Sensor fusion architecture (IMU, GPS, barometer) designed and prototyped</li>
+              <li>PID and advanced control algorithms implemented for roll, pitch, and yaw</li>
+              <li>Hardware-in-the-loop (HIL) simulation framework established for pre-flight validation</li>
+            </ul>
+            <div class="proj-links">
+              <span class="proj-link primary">Ongoing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Control Systems ── -->
+      <div class="reveal">
+        <div class="proj-cat-title">Control Systems &amp; Automation</div>
+        <div class="proj-grid">
+          <div class="proj-card">
+            <div class="proj-cat-tag">Control Systems · C++</div>
+            <div class="proj-title">Robot Link Design &amp; Optimisation Engine</div>
+            <p class="proj-desc">A C++ engineering tool that automates the structural and electromechanical design of a single-link robot arm. Given user-defined material, geometry, and acceleration parameters, the system calculates bending moments, stress distributions, and applies a cost function to select the optimal motor–gearbox combination.</p>
+            <div class="proj-tech">
+              <span class="ptag">C++</span><span class="ptag">Stress Analysis</span><span class="ptag">Geared DC Motor</span><span class="ptag">Optimisation</span>
+            </div>
+            <ul class="proj-achievements">
+              <li>Iterative optimisation loop converges on minimum cost or maximum performance design</li>
+              <li>Enforces material safety limits and dynamic loading constraints throughout</li>
+              <li>Modular architecture supports multiple materials, geometries, and drive configurations</li>
+            </ul>
+            <div class="proj-links">
+              <span class="proj-link">C++ Source</span>
+            </div>
+          </div>
+          <div class="proj-card">
+            <div class="proj-cat-tag">Fluid Mechanics · Aerodynamics</div>
+            <div class="proj-title">Air Drag Braking Device</div>
+            <p class="proj-desc">Designed, simulated, and physically tested an aerodynamic drag device capable of decelerating a small vehicle from full speed to half speed using air resistance alone — with no mechanical friction components.</p>
+            <div class="proj-tech">
+              <span class="ptag">Aerodynamics</span><span class="ptag">CFD Simulation</span><span class="ptag">Drag Analysis</span><span class="ptag">Physical Testing</span>
+            </div>
+            <ul class="proj-achievements">
+              <li>Achieved 50% speed reduction purely through aerodynamic drag force</li>
+              <li>Validated simulation results with physical test-run data</li>
+            </ul>
+          </div>
+          <div class="proj-card">
+            <div class="proj-cat-tag">Fluid Mechanics · Power Transmission</div>
+            <div class="proj-title">Hydraulic Coupling System</div>
+            <p class="proj-desc">Designed and fabricated a hydraulic coupling to transmit rotational power from a motor to a pulley system for weight lifting, demonstrating fluid power transmission principles in a functional prototype.</p>
+            <div class="proj-tech">
+              <span class="ptag">Hydraulics</span><span class="ptag">Power Transmission</span><span class="ptag">Mechanical Design</span><span class="ptag">Prototyping</span>
+            </div>
+            <ul class="proj-achievements">
+              <li>Successfully transmitted power across a hydraulic medium under varying load conditions</li>
+              <li>Prototype validated against theoretical torque and flow calculations</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Robotics ── -->
+      <div class="reveal">
+        <div class="proj-cat-title">Robotics &amp; Mechatronics</div>
+        <div class="proj-grid">
+          <div class="proj-card">
+            <div class="proj-cat-tag">Embedded · Autonomous</div>
+            <div class="proj-title">Line Follower &amp; Obstacle-Avoidance Robot</div>
+            <p class="proj-desc">Built and programmed Arduino-based mobile robots capable of autonomous path following and real-time obstacle detection and avoidance. Developed as part of a structured robotics curriculum, these platforms demonstrate sensor fusion, control logic, and real-time decision making.</p>
+            <div class="proj-tech">
+              <span class="ptag">Arduino</span><span class="ptag">IR Sensors</span><span class="ptag">Ultrasonic</span><span class="ptag">Motor Control</span>
+            </div>
+            <ul class="proj-achievements">
+              <li>Reliable track following with PID-adjusted motor speed differential</li>
+              <li>Obstacle detection and dynamic avoidance manoeuvres implemented</li>
+            </ul>
+          </div>
+          <div class="proj-card">
+            <div class="proj-cat-tag">Robotics · Mechanical</div>
+            <div class="proj-title">5-DOF Robotic Arm</div>
+            <p class="proj-desc">Designed and assembled a five degree-of-freedom robotic arm with servo actuation at each joint. The system supports programmable motion sequences and manual control, serving as a functional platform for kinematics study and manipulation tasks.</p>
+            <div class="proj-tech">
+              <span class="ptag">Arduino</span><span class="ptag">Servo Control</span><span class="ptag">Kinematics</span><span class="ptag">Mechanical Design</span>
+            </div>
+            <ul class="proj-achievements">
+              <li>Full 5-DOF workspace coverage with smooth, coordinated joint motion</li>
+              <li>Programmable sequence execution and manual override modes</li>
+            </ul>
+          </div>
+          <div class="proj-card">
+            <div class="proj-cat-tag">Wireless · IoT</div>
+            <div class="proj-title">Bluetooth-Controlled Vehicle</div>
+            <p class="proj-desc">Engineered a mobile platform with Bluetooth-based remote control, integrating wireless communication protocols with embedded motor control firmware to achieve responsive, low-latency vehicle operation from a smartphone interface.</p>
+            <div class="proj-tech">
+              <span class="ptag">Arduino</span><span class="ptag">HC-05 Bluetooth</span><span class="ptag">PWM Motor Control</span><span class="ptag">Android</span>
+            </div>
+            <ul class="proj-achievements">
+              <li>Sub-100ms command latency over Bluetooth link</li>
+              <li>Variable-speed control mapped to joystick input via Android app</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Biomedical / Other ── -->
+      <div class="reveal">
+        <div class="proj-cat-title">Biomedical &amp; Applied Engineering</div>
+        <div class="proj-grid">
+          <div class="proj-card">
+            <div class="proj-cat-tag">Biomedical · Prototype</div>
+            <div class="proj-title">Clinical Ear-Cleaning Device</div>
+            <p class="proj-desc">Conceptualised and prototyped a safe, hospital-grade ear-cleaning device at El-Demerdash Hospital. The design integrates micro-scale suction mechanics with an ergonomic casing, balancing clinical effectiveness with patient comfort across diverse use cases.</p>
+            <div class="proj-tech">
+              <span class="ptag">Prototyping</span><span class="ptag">Medical Design</span><span class="ptag">Ergonomics</span><span class="ptag">Suction Mechanics</span>
+            </div>
+            <ul class="proj-achievements">
+              <li>Passed clinical usability review at El-Demerdash Hospital</li>
+              <li>Micro-suction precision reduces procedural discomfort significantly vs traditional tools</li>
+            </ul>
+          </div>
+          <div class="proj-card">
+            <div class="proj-cat-tag">Mechanics of Machines · Education</div>
+            <div class="proj-title">Mechanics of Machines — Full Video Course</div>
+            <p class="proj-desc">Created and published a complete video course on Mechanics of Machines, breaking down complex engineering principles into accessible content for students and enthusiasts. The course covers gear systems, linkage mechanisms, dynamic analysis, and vibration fundamentals.</p>
+            <div class="proj-tech">
+              <span class="ptag">YouTube</span><span class="ptag">Engineering Education</span><span class="ptag">Mechanics</span>
+            </div>
+            <ul class="proj-achievements">
+              <li>Full course from fundamentals through advanced mechanism analysis</li>
+              <li>Publicly available on YouTube — Mechanics of Machines by Ibrahim Fayez</li>
+            </ul>
+            <div class="proj-links">
+              <a href="https://youtube.com" target="_blank" class="proj-link primary">Watch Course →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- ═══════ EDUCATION ═══════ -->
+<section id="education">
+  <div class="wrap sec-pad">
+    <div class="tag reveal">Academic Background</div>
+    <h2 class="heading reveal">EDUCA<br><span class="dim">TION</span></h2>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-degree">B.Eng. Mechatronics &amp; Robotics</div>
+        <div class="edu-school">Ain Shams University</div>
+        <div class="edu-period">Oct 2023 – Jul 2027 (Expected)</div>
+        <div class="edu-detail">
+          Pursuing a Bachelor of Engineering in Mechatronics and Robotics, covering control systems, embedded electronics, mechanical design, fluid mechanics, and autonomous systems. Currently a Junior Engineer with a Very Good CGPA.
+        </div>
+        <div class="edu-badge">CGPA: Very Good</div>
+        <div class="edu-badge" style="margin-left:.5rem">Class of 2027</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-degree">Technical Automotive Training</div>
+        <div class="edu-school">El-Safa &amp; El-Reda Service Centres</div>
+        <div class="edu-period">2017 – 2020</div>
+        <div class="edu-detail">
+          Over 100 hours of practical technical training in gasoline engine diagnostics, ECU systems, OBD-based fault analysis, and vehicle body repair. Foundational hands-on experience that directly informs embedded system and diagnostics work today.
+        </div>
+        <div class="edu-badge">100+ Hours Practical Training</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- ═══════ AWARDS ═══════ -->
+<section id="awards">
+  <div class="wrap sec-pad">
+    <div class="tag reveal">Recognition</div>
+    <h2 class="heading reveal">AWARDS &amp;<br><span class="dim">ACHIEVEMENTS</span></h2>
+    <div class="awards-grid">
+      <div class="award-card reveal">
+        <div class="award-icon">🥈</div>
+        <div>
+          <div class="award-title">2nd Place — National Business Case</div>
+          <div class="award-org">EVER 2024 Competition · ASU Racing Team</div>
+          <div class="award-desc">Competed nationally with two AI-powered automotive business cases (AI OBD &amp; AI Dashcam), securing 2nd place out of all national teams in the Business Case category.</div>
+        </div>
+      </div>
+      <div class="award-card reveal">
+        <div class="award-icon">🥇</div>
+        <div>
+          <div class="award-title">1st Place — Smart Systems Design</div>
+          <div class="award-org">Talented Care Centre · Cairo Governorate · Jul 2017</div>
+          <div class="award-desc">Won first place for designing an automated traffic light controller and a motion-sensor-based people-counting system, demonstrating early mastery of sensor integration and embedded logic.</div>
+        </div>
+      </div>
+      <div class="award-card reveal">
+        <div class="award-icon">✈️</div>
+        <div>
+          <div class="award-title">Team Lead — Aircraft Structural Design</div>
+          <div class="award-org">AERO ASU · Ain Shams University</div>
+          <div class="award-desc">Led a 15-person cross-functional engineering team from conceptual design through detailed structural and manufacturing deliverables for a student aircraft competition.</div>
+        </div>
+      </div>
+      <div class="award-card reveal">
+        <div class="award-icon">🎓</div>
+        <div>
+          <div class="award-title">Published Engineering Course Creator</div>
+          <div class="award-org">YouTube · Mechanics of Machines</div>
+          <div class="award-desc">Authored and published a complete educational course on Mechanics of Machines, simplifying advanced engineering topics for a public audience of students and early-career engineers.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- ═══════ CONTACT ═══════ -->
+<section id="contact">
+  <div class="wrap sec-pad">
+    <div class="tag reveal">Get In Touch</div>
+    <h2 class="heading reveal">LET'S<br><span class="dim">CONNECT</span></h2>
+    <div class="contact-layout">
+      <div class="reveal-left">
+        <p style="font-size:1rem;line-height:1.8;color:var(--text2);margin-bottom:2rem">
+          I'm actively seeking <strong style="color:var(--text)">internships, research collaborations, and full-time engineering positions</strong> in Automation, Control Systems, and Robotics. If you're building something ambitious, let's talk.
+        </p>
+        <div class="contact-links">
+          <a class="contact-link" href="mailto:ifhendam@gmail.com">
+            <div class="contact-link-ico">✉</div>
+            <div>
+              <div class="contact-link-label">Email</div>
+              <div class="contact-link-val">ifhendam@gmail.com</div>
+            </div>
+          </a>
+          <a class="contact-link" href="tel:+201009086823">
+            <div class="contact-link-ico">📞</div>
+            <div>
+              <div class="contact-link-label">Phone</div>
+              <div class="contact-link-val">+20-100-908-6823</div>
+            </div>
+          </a>
+          <a class="contact-link" href="https://linkedin.com/in/ibrahim-fayez-00281231a/" target="_blank">
+            <div class="contact-link-ico">in</div>
+            <div>
+              <div class="contact-link-label">LinkedIn</div>
+              <div class="contact-link-val">ibrahim-fayez-00281231a</div>
+            </div>
+          </a>
+          <a class="contact-link" href="https://youtube.com" target="_blank">
+            <div class="contact-link-ico">▶</div>
+            <div>
+              <div class="contact-link-label">YouTube</div>
+              <div class="contact-link-val">Mechanics of Machines by Ibrahim Fayez</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input class="form-input" type="text" placeholder="e.g. Ahmed Hassan">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" type="email" placeholder="your@company.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <input class="form-input" type="text" placeholder="Internship / Research / Collaboration">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Tell me about the opportunity or project..."></textarea>
+        </div>
+        <button class="btn-red" style="width:100%;text-align:center;border:1px solid var(--red)"
+          onclick="this.textContent='Message Sent ✓';this.style.background='#16a34a';this.style.borderColor='#16a34a';setTimeout(()=>{this.textContent='Send Message';this.style.background='';this.style.borderColor=''},3000)">
+          Send Message
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <div class="footer-logo">IFM<em>.</em>ENG</div>
+  <div class="footer-copy">© 2025 Ibrahim Fayez Mohamed · Mechatronics &amp; Robotics · Ain Shams University · Cairo, Egypt</div>
+  <div class="footer-links">
+    <a href="mailto:ifhendam@gmail.com">Email</a>
+    <a href="https://linkedin.com/in/ibrahim-fayez-00281231a/" target="_blank">LinkedIn</a>
+    <a href="IBRAHIM_FAYEZ_CV.pdf" download>CV</a>
+  </div>
+</footer>
+
+<script>
+/* ── CURSOR ── */
+const dot = document.getElementById('cur-dot');
+const ring = document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function loop(){
+  rx+=(mx-rx)*.14; ry+=(my-ry)*.14;
+  dot.style.left=mx+'px'; dot.style.top=my+'px';
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(loop);
+})();
+document.querySelectorAll('a,button,.proj-card,.skill-group,.award-card,.edu-card,.contact-link').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='56px';ring.style.height='56px';ring.style.borderColor='rgba(214,0,28,0.8)';});
+  el.addEventListener('mouseleave',()=>{ring.style.width='40px';ring.style.height='40px';ring.style.borderColor='rgba(214,0,28,0.6)';});
+});
+
+/* ── MOBILE MENU ── */
+document.getElementById('hamburger').addEventListener('click',()=>document.getElementById('mobileMenu').classList.add('open'));
+document.getElementById('closeMenu').addEventListener('click',()=>document.getElementById('mobileMenu').classList.remove('open'));
+document.querySelectorAll('.mobile-menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mobileMenu').classList.remove('open')));
+
+/* ── NAV SCROLL ── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').style.background = window.scrollY>60 ? 'rgba(11,11,11,0.95)' : 'rgba(11,11,11,0.7)';
+});
+
+/* ── SCROLL REVEAL ── */
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:0.1});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach((el,i)=>{
+  el.style.transitionDelay=(i%8*0.07)+'s';
+  observer.observe(el);
+});
+
+/* ── STAGGER PROJ CARDS ── */
+document.querySelectorAll('.proj-card').forEach((el,i)=>{ el.style.transitionDelay=(i*0.06)+'s'; });
+document.querySelectorAll('.skill-group').forEach((el,i)=>{ el.style.transitionDelay=(i*0.07)+'s'; });
+document.querySelectorAll('.award-card').forEach((el,i)=>{ el.style.transitionDelay=(i*0.08)+'s'; });
+</script>
+</body>
+</html>
